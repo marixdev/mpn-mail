@@ -196,6 +196,9 @@ func (h *EmailHandler) HandleFolder(c *fiber.Ctx) error {
 	}
 
 	folderName, err := url.QueryUnescape(c.Params("name"))
+	if err != nil {
+		return c.SendStatus(fiber.StatusBadRequest)
+	}
 	if folderName == "" {
 		return c.Redirect(basepath.Path(c, "/inbox"))
 	}
@@ -231,6 +234,7 @@ func (h *EmailHandler) HandleFolder(c *fiber.Ctx) error {
 
 	return c.Render("inbox", fiber.Map{
 		"Username":      userStr,
+		"Email":         h.auth.GetSessionEmail(c),
 		"Folders":       folders,
 		"Emails":        emails,
 		"Threads":       threads,
