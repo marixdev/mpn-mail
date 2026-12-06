@@ -55,10 +55,10 @@
         <a href="{{$.Base}}/auth/oauth/login" class="btn-secondary">{{T .Lang "login.oauth"}}</a>
         {{end}}
 
-        <p class="form-hint">{{T .Lang "login.hint.imap"}}</p>
-        <p class="form-hint">
-            <a href="{{$.Base}}/licenses.txt" target="_blank" rel="noopener">{{T .Lang "login.licenses"}}</a>
-        </p>
+        <div class="login-footer">
+            <small>© Mini Panel</small>
+            {{template "language-switch" .}}
+        </div>
     </div>
 
     <!-- Loading overlay -->

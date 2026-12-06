@@ -6,6 +6,7 @@ import (
 	"lilmail/basepath"
 	"lilmail/config"
 	"lilmail/handlers/api"
+	"lilmail/i18n"
 	"lilmail/utils"
 	"log"
 	"os"
@@ -59,7 +60,7 @@ func (h *AuthHandler) HandleLogin(c *fiber.Ctx) error {
 
 	if email == "" || password == "" {
 		return c.Status(400).Render("login", fiber.Map{
-			"Error": "Email and password are required",
+			"Error": i18n.T(c.Locals("uiLang"), "login.error.required"),
 			"Email": email,
 		})
 	}
@@ -72,7 +73,7 @@ func (h *AuthHandler) HandleLogin(c *fiber.Ctx) error {
 	}
 	if username == "" {
 		return c.Status(400).Render("login", fiber.Map{
-			"Error": "Invalid email format",
+			"Error": i18n.T(c.Locals("uiLang"), "login.error.address"),
 			"Email": email,
 		})
 	}
@@ -86,7 +87,7 @@ func (h *AuthHandler) HandleLogin(c *fiber.Ctx) error {
 	)
 	if err != nil {
 		return c.Status(401).Render("login", fiber.Map{
-			"Error": "Invalid credentials or server error",
+			"Error": i18n.T(c.Locals("uiLang"), "login.error.credentials"),
 			"Email": email,
 		})
 	}
@@ -95,7 +96,7 @@ func (h *AuthHandler) HandleLogin(c *fiber.Ctx) error {
 	userCacheFolder := filepath.Join(h.config.Cache.Folder, api.SanitizeUsername(username))
 	if err := h.ensureUserCacheFolder(userCacheFolder); err != nil {
 		return c.Status(500).Render("login", fiber.Map{
-			"Error": "Server error occurred during setup",
+			"Error": i18n.T(c.Locals("uiLang"), "login.error.server"),
 			"Email": email,
 		})
 	}
@@ -103,7 +104,7 @@ func (h *AuthHandler) HandleLogin(c *fiber.Ctx) error {
 	token, err := api.GenerateToken(username, email, h.config.JWT.Secret)
 	if err != nil {
 		return c.Status(500).Render("login", fiber.Map{
-			"Error": "Failed to create authentication token",
+			"Error": i18n.T(c.Locals("uiLang"), "login.error.server"),
 			"Email": email,
 		})
 	}
@@ -111,7 +112,7 @@ func (h *AuthHandler) HandleLogin(c *fiber.Ctx) error {
 	encryptedCreds, err := api.EncryptJSON(&api.Credentials{Email: email, Password: password}, h.config.Encryption.Key)
 	if err != nil {
 		return c.Status(500).Render("login", fiber.Map{
-			"Error": "Failed to secure credentials",
+			"Error": i18n.T(c.Locals("uiLang"), "login.error.server"),
 			"Email": email,
 		})
 	}

@@ -57,9 +57,11 @@ func titleCase(s string) string {
 	return b.String()
 }
 
-// uiLang resolves the UI locale for a request: the panel's language cookie, then the "lang" cookie, then the browser's
-// preference, then the configured default, always clamped to a locale the app ships.
+// An explicit Webmail choice overrides the inherited panel and browser locales.
 func uiLang(c *fiber.Ctx, cfg *config.Config) string {
+	if lang := c.Cookies("mpn_webmail_language"); i18n.Supported(lang) {
+		return lang
+	}
 	return i18n.Pick(c.Cookies("mpn_language"), c.Cookies("lang"), c.Get("Accept-Language"), cfg.Server.Language)
 }
 
@@ -246,7 +248,9 @@ func main() {
 	// $.Lang. c.Bind merges it into the layout, the embedded page and every
 	// partial, so no handler has to thread it through.
 	app.Use(func(c *fiber.Ctx) error {
-		_ = c.Bind(fiber.Map{"Lang": uiLang(c, config)})
+		lang := uiLang(c, config)
+		c.Locals("uiLang", lang)
+		_ = c.Bind(fiber.Map{"Lang": lang})
 		return c.Next()
 	})
 

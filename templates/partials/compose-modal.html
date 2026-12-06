@@ -138,19 +138,18 @@
                       if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
                       document.getElementById('compose-draft-uid').value = draftUID;
                   "
-                  @htmx:after-request="loading = false"
-                  @htmx:response-error="$dispatch('show-toast', { type: 'error', title: '{{T .Lang "compose.toast.error"}}', message: '{{T .Lang "compose.toast.sendfail"}}' })"
-                  hx-on::after-request="(() => {
-                      try {
-                          const r = JSON.parse(event.detail.xhr.responseText);
-                          if (r.success) {
-                              $dispatch('show-toast', { type: 'success', title: '{{T .Lang "compose.toast.sent"}}', message: '{{T .Lang "compose.toast.sentok"}}' });
-                              $nextTick(() => { resetForm(); showComposeModal = false; });
-                          } else {
-                              $dispatch('show-toast', { type: 'error', title: '{{T .Lang "compose.toast.error"}}', message: r.error || r.message || '{{T .Lang "compose.toast.sendfail"}}' });
-                          }
-                      } catch(e) {}
-                  })()"
+                  @htmx:after-request="
+                      loading = false;
+                      let result;
+                      try { result = JSON.parse($event.detail.xhr.responseText); } catch {}
+                      if ($event.detail.successful && result?.success) {
+                          $dispatch('show-toast', { type: 'success', title: '{{T .Lang "compose.toast.sent"}}', message: '{{T .Lang "compose.toast.sentok"}}' });
+                          resetForm();
+                          showComposeModal = false;
+                      } else {
+                          $dispatch('show-toast', { type: 'error', title: '{{T .Lang "compose.toast.error"}}', message: result?.error || result?.message || '{{T .Lang "compose.toast.sendfail"}}' });
+                      }
+                  "
             >
                 <!-- Hidden fields -->
                 <input type="hidden" name="in_reply_to" id="compose-in-reply-to">

@@ -51,12 +51,7 @@
             <div x-show="foldersOpen" class="nav-tree">
             {{range .Folders}}
             {{if eq .Name "INBOX"}}
-            <a href="{{$.Base}}/folder/INBOX"
-               hx-get="{{$.Base}}/api/folder/INBOX/emails"
-               hx-target="#email-list-inner"
-               hx-swap="innerHTML"
-               hx-indicator="#list-spinner"
-               @click="showEmailViewer = false; if($store.ui) $store.ui.sidebarOpen = false"
+            <a href="{{$.Base}}/inbox"
                class="nav-item {{if eq $.CurrentFolder .Name}}is-active{{end}}">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -73,11 +68,6 @@
             {{range .Folders}}
             {{if ne .Name "INBOX"}}
             <a href="{{$.Base}}/folder/{{.Name | urlEncode}}"
-               hx-get="{{$.Base}}/api/folder/{{.Name | urlEncode}}/emails"
-               hx-target="#email-list-inner"
-               hx-swap="innerHTML"
-               hx-indicator="#list-spinner"
-               @click="showEmailViewer = false; if($store.ui) $store.ui.sidebarOpen = false"
                class="nav-item {{if eq $.CurrentFolder .Name}}is-active{{end}}">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {{if or (eq .Name "Sent Items") (eq .Name "Sent")}}

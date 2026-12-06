@@ -13,16 +13,18 @@ var enMessages = map[string]string{
 	"lang.switch":        "Language",
 
 	// Login
-	"login.email":     "Email address",
-	"login.password":  "Password",
-	"login.remember":  "Remember me for 30 days",
-	"login.signin":    "Sign in",
-	"login.signingin": "Signing in…",
-	"login.oauth":     "Continue with OAuth2",
-	"login.or":        "or",
-	"login.hint.imap": "Requires IMAP server credentials",
-	"login.licenses":  "Open-source licences",
-	"login.toomany":   "Too many login attempts. Please wait and try again.",
+	"login.email":             "Email address",
+	"login.password":          "Password",
+	"login.remember":          "Remember me for 30 days",
+	"login.signin":            "Sign in",
+	"login.signingin":         "Signing in…",
+	"login.oauth":             "Continue with OAuth2",
+	"login.or":                "or",
+	"login.error.required":    "Email and password are required.",
+	"login.error.address":     "Invalid email address.",
+	"login.error.credentials": "Invalid credentials or mail server unavailable.",
+	"login.error.server":      "Could not sign in due to a server error.",
+	"login.toomany":           "Too many login attempts. Please wait and try again.",
 
 	// Sidebar / navigation
 	"nav.calendar":       "Calendar",
