@@ -130,3 +130,31 @@ jobs:
 
       - name: Render checks
         run: node scripts/check-render.mjs
+
+  mobile-compose:
+    name: Mobile compose interactions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser engines
+        working-directory: scripts
+        run: |
+          npm install --silent
+          npx playwright install --with-deps chromium webkit
+      - name: Check mobile compose
+        run: |
+          go build -o lilmail .
+          bash scripts/seed-demo.sh > /tmp/mobile-compose-demo.log 2>&1 &
+          demo_pid=$!
+          trap 'kill "$demo_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:3099/health > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:3099 node scripts/check-mobile-compose.mjs

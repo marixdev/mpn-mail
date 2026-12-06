@@ -11,6 +11,12 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sau mục này là lịch sử của LilMail gốc.
 
+### [1.0.4] - 2026-12-07
+
+- Fix the mobile compose overlay blocking taps and make compose actions consistent and reachable on narrow screens.
+- Refresh the language switcher on sign-in and inbox.
+- Fix draft saving from the composer and keep the attachment list in sync with the file picker.
+
 ### [1.0.3] - 2026-12-07
 
 - Webmail closes and clears the compose dialog when SMTP accepts the message, and keeps the draft in place when sending fails.

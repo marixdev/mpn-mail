@@ -23,6 +23,19 @@ document.querySelectorAll('[data-mail-language]').forEach(function (select) {
     });
 });
 
+// Mobile keyboards can shrink the visual viewport while fixed elements
+// still use the layout viewport. Keep the composer inside the visible area.
+const composeViewport = window.visualViewport;
+if (composeViewport) {
+    const updateComposeViewport = function () {
+        document.documentElement.style.setProperty('--compose-viewport-height', composeViewport.height + 'px');
+        document.documentElement.style.setProperty('--compose-viewport-top', composeViewport.offsetTop + 'px');
+    };
+    composeViewport.addEventListener('resize', updateComposeViewport);
+    composeViewport.addEventListener('scroll', updateComposeViewport);
+    updateComposeViewport();
+}
+
 document.addEventListener('alpine:init', function () {
     Alpine.store('ui', { sidebarOpen: false });
 
