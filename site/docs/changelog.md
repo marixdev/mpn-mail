@@ -12,6 +12,11 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sau mục này là lịch sử của LilMail gốc.
 
+### [1.0.3] - 2026-12-07
+
+- Webmail closes and clears the compose dialog when SMTP accepts the message, and keeps the draft in place when sending fails.
+- Folder links keep the selected folder, URL, and displayed messages in sync, including under the Mini Panel Webmail prefix.
+
 ### [1.0.2] - 2026-11-13
 
 - Bản phát hành có thêm mpn-mail_linux_arm64 cho máy ARM, cạnh mpn-mail_linux_amd64. Mã không đổi.
