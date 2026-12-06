@@ -43,9 +43,12 @@
                  fd.set('body', ed.innerText);
              }
              if (this.draftUID) fd.set('draft_uid', this.draftUID);
-             fetch('{{$.Base}}/api/draft', { method: 'POST', body: fd,
-                 headers: (() => { const tok = (document.getElementById('app-token')||{}).dataset?.token||''; return tok ? {'Authorization':'Bearer '+tok} : {}; })()
-             })
+             const headers = {};
+             const token = document.getElementById('app-token')?.dataset.token;
+             const csrf = document.cookie.split('; ').find(cookie => cookie.startsWith('_csrf='));
+             if (token) headers.Authorization = 'Bearer ' + token;
+             if (csrf) headers['X-CSRF-Token'] = decodeURIComponent(csrf.slice(6));
+             fetch('{{$.Base}}/api/draft', { method: 'POST', body: fd, headers })
              .then(r => r.json())
              .then(r => {
                  this.saving = false;
@@ -60,33 +63,16 @@
          },
 
          handleFiles(files) {
-             for (const f of files) {
-                 this.attachmentNames.push(f.name);
-             }
+             this.attachmentNames = Array.from(files, file => file.name);
          }
      }"
      x-init="$watch('showComposeModal', v => { if (!v) resetForm() })"
      class="compose-wrap"
-     :class="{
-         'compose-fullscreen': !minimized && window.innerWidth < 1024,
-         'compose-minimized': minimized
-     }"
+     :class="{ 'compose-minimized': minimized }"
      role="dialog"
-     aria-modal="true"
+     :aria-modal="!minimized && matchMedia('(max-width: 1023px)').matches ? 'true' : null"
      aria-label="{{T .Lang "compose.aria"}}"
 >
-    <!-- Mobile backdrop -->
-    <div class="compose-backdrop"
-         x-show="!minimized"
-         @click="showComposeModal = false"
-         x-transition:enter="transition-opacity ease-out duration-150"
-         x-transition:enter-start="opacity-0"
-         x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity ease-in duration-100"
-         x-transition:leave-start="opacity-100"
-         x-transition:leave-end="opacity-0">
-    </div>
-
     <!-- Compose card -->
     <div class="compose-card"
          :class="{ 'compose-minimized': minimized }"
@@ -119,9 +105,9 @@
         </div>
 
         <!-- Form body (hidden when minimized) -->
-        <div x-show="!minimized" x-cloak style="display:flex;flex-direction:column;flex:1;">
+        <div x-show="!minimized" x-cloak class="compose-form-wrap">
             <form id="compose-form"
-                  style="display:flex;flex-direction:column;flex:1;"
+                  class="compose-form"
                   enctype="multipart/form-data"
                   hx-post="{{$.Base}}/api/compose"
                   hx-swap="none"
@@ -209,9 +195,9 @@
 
                 <!-- CC / BCC -->
                 <div class="compose-field" x-data="{ showCcBcc: false }">
-                    <label class="compose-field__label" style="cursor:pointer" @click="showCcBcc = !showCcBcc">
+                    <button type="button" class="compose-field__label compose-cc-toggle" :aria-expanded="showCcBcc" @click="showCcBcc = !showCcBcc">
                         {{T .Lang "compose.ccbcc"}} <span x-text="showCcBcc ? '▲' : '▼'" style="font-size:9px"></span>
-                    </label>
+                    </button>
                     <div x-show="showCcBcc" x-cloak style="display:flex;flex-direction:column;gap:2px;flex:1">
                         <input type="text" name="cc" id="compose-cc"
                                placeholder="CC"
@@ -257,7 +243,6 @@
                           :disabled="loading"
                           x-show="!richMode"
                           class="compose-body"
-                          style="flex:1;"
                           @input="scheduleAutoSave()"
                 ></textarea>
 
@@ -266,7 +251,7 @@
                      x-show="richMode" x-cloak
                      contenteditable="true"
                      class="compose-body compose-rich"
-                     style="flex:1;overflow-y:auto;"
+                     style="overflow-y:auto;"
                      @input="scheduleAutoSave()"
                      data-placeholder="{{T .Lang "compose.body.ph"}}"
                      aria-label="{{T .Lang "compose.body.aria"}}"
@@ -329,16 +314,16 @@
                     </button>
 
                     <!-- Attach file -->
-                    <label class="btn-action" title="{{T .Lang "compose.attach.title"}}" style="cursor:pointer">
-                        <input type="file" name="attachments" multiple
-                               style="display:none"
-                               @change="handleFiles($event.target.files)">
+                    <input type="file" name="attachments" multiple hidden x-ref="attachments"
+                           @change="handleFiles($event.target.files)">
+                    <button type="button" class="btn-action" @click="$refs.attachments.click()"
+                            :disabled="loading" title="{{T .Lang "compose.attach.title"}}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:14px;height:14px">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
                         </svg>
-                        {{T .Lang "compose.attach"}}
-                    </label>
+                        <span>{{T .Lang "compose.attach"}}</span>
+                    </button>
 
                     <button type="button" class="btn-discard" @click="showComposeModal = false"
                             :disabled="loading" title="{{T .Lang "compose.discard"}}">
