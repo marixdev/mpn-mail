@@ -13,9 +13,10 @@
 'use strict';
 
 document.querySelectorAll('[data-mail-language]').forEach(function (select) {
+    if (!(select instanceof HTMLSelectElement)) return;
     select.addEventListener('change', function () {
         if (!['vi', 'en', 'zh'].includes(select.value)) return;
-        const path = select.dataset.mailBase + '/';
+        const path = (select.dataset.mailBase || '') + '/';
         const secure = location.protocol === 'https:' ? '; Secure' : '';
         document.cookie = 'mpn_webmail_language=' + select.value + '; Path=' + path + '; Max-Age=31536000; SameSite=Lax' + secure;
         location.reload();
