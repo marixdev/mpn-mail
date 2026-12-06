@@ -174,3 +174,15 @@ func TestTheServiceWorkerMayControlThePathItIsMountedOn(t *testing.T) {
 		}
 	}
 }
+
+func TestLoginLanguageSwitcherUsesWebmailPrefix(t *testing.T) {
+	body := render(t, renderApp(t), "login", "/webmail")
+	for _, want := range []string{"© Mini Panel", `data-mail-base="/webmail"`, "简体中文"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("login missing %q", want)
+		}
+	}
+	if strings.Contains(body, "/licenses.txt") || strings.Contains(body, "IMAP server credentials") {
+		t.Error("login footer still contains the old lines")
+	}
+}

@@ -13,16 +13,18 @@ var zhMessages = map[string]string{
 	"lang.switch":        "语言",
 
 	// Login
-	"login.email":     "邮箱地址",
-	"login.password":  "密码",
-	"login.remember":  "30 天内保持登录",
-	"login.signin":    "登录",
-	"login.signingin": "正在登录…",
-	"login.oauth":     "使用 OAuth2 继续",
-	"login.or":        "或",
-	"login.hint.imap": "需要 IMAP 服务器的账户信息",
-	"login.licenses":  "开源许可",
-	"login.toomany":   "登录尝试次数过多，请稍后再试。",
+	"login.email":             "邮箱地址",
+	"login.password":          "密码",
+	"login.remember":          "30 天内保持登录",
+	"login.signin":            "登录",
+	"login.signingin":         "正在登录…",
+	"login.oauth":             "使用 OAuth2 继续",
+	"login.or":                "或",
+	"login.error.required":    "请输入邮箱地址和密码。",
+	"login.error.address":     "邮箱地址格式无效。",
+	"login.error.credentials": "登录凭据无效，或邮件服务器不可用。",
+	"login.error.server":      "服务器出错，无法登录。",
+	"login.toomany":           "登录尝试次数过多，请稍后再试。",
 
 	// Sidebar / navigation
 	"nav.calendar":       "日历",

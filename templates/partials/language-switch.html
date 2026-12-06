@@ -1,0 +1,8 @@
+{{define "language-switch"}}
+<select class="mail-language" data-mail-language data-mail-base="{{$.Base}}"
+        aria-label="{{T .Lang "lang.switch"}}">
+    <option value="vi" lang="vi" {{if eq .Lang "vi"}}selected{{end}}>Tiếng Việt</option>
+    <option value="en" lang="en" {{if eq .Lang "en"}}selected{{end}}>English</option>
+    <option value="zh" lang="zh-Hans" {{if eq .Lang "zh"}}selected{{end}}>简体中文</option>
+</select>
+{{end}}

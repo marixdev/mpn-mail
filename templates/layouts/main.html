@@ -64,6 +64,7 @@
     <!-- Account -->
     <div class="topbar__account">
         <span class="topbar__username">{{.Username}}</span>
+        {{template "language-switch" .}}
         <button type="button" class="topbar__logout"
                 hx-post="{{$.Base}}/logout"
                 hx-swap="none"

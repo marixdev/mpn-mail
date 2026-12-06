@@ -15,6 +15,7 @@ Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sa
 ### [1.0.3] - 2026-12-07
 
 - Webmail closes and clears the compose dialog when SMTP accepts the message, and keeps the draft in place when sending fails.
+- Add a Vietnamese, English and Simplified Chinese language switcher and simplify the login footer.
 - Folder links keep the selected folder, URL, and displayed messages in sync, including under the Mini Panel Webmail prefix.
 
 ### [1.0.2] - 2026-11-13

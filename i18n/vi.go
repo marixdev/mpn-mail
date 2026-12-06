@@ -13,16 +13,18 @@ var viMessages = map[string]string{
 	"lang.switch":        "Ngôn ngữ",
 
 	// Login
-	"login.email":     "Địa chỉ email",
-	"login.password":  "Mật khẩu",
-	"login.remember":  "Ghi nhớ tôi trong 30 ngày",
-	"login.signin":    "Đăng nhập",
-	"login.signingin": "Đang đăng nhập…",
-	"login.oauth":     "Tiếp tục với OAuth2",
-	"login.or":        "hoặc",
-	"login.hint.imap": "Cần thông tin đăng nhập máy chủ IMAP",
-	"login.licenses":  "Giấy phép mã nguồn mở",
-	"login.toomany":   "Đăng nhập sai quá nhiều lần. Vui lòng đợi rồi thử lại.",
+	"login.email":             "Địa chỉ email",
+	"login.password":          "Mật khẩu",
+	"login.remember":          "Ghi nhớ tôi trong 30 ngày",
+	"login.signin":            "Đăng nhập",
+	"login.signingin":         "Đang đăng nhập…",
+	"login.oauth":             "Tiếp tục với OAuth2",
+	"login.or":                "hoặc",
+	"login.error.required":    "Cần nhập email và mật khẩu.",
+	"login.error.address":     "Địa chỉ email không hợp lệ.",
+	"login.error.credentials": "Thông tin đăng nhập không đúng hoặc máy chủ mail không phản hồi.",
+	"login.error.server":      "Không thể đăng nhập do lỗi máy chủ.",
+	"login.toomany":           "Đăng nhập sai quá nhiều lần. Vui lòng đợi rồi thử lại.",
 
 	// Sidebar / navigation
 	"nav.calendar":       "Lịch",
