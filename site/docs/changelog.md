@@ -12,6 +12,10 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sau mục này là lịch sử của LilMail gốc.
 
+### [1.0.5] - 2026-12-07
+
+- Add Japanese and Korean Webmail interface translations.
+
 ### [1.0.4] - 2026-12-07
 
 - Refresh the Webmail interface with a new sign-in layout, typography, inbox chrome and compose styling.
