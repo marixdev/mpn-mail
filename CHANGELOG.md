@@ -13,7 +13,7 @@ Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sa
 
 ### [1.0.5] - 2026-12-07
 
-- Add Japanese and Korean Webmail interface translations.
+- Add Japanese, Korean, German, French and Spanish Webmail interface translations.
 
 ### [1.0.4] - 2026-12-07
 
