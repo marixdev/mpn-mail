@@ -19,14 +19,20 @@ const Default = "vi"
 // catalogs maps a locale code to its message table. Add a locale by adding a
 // file like vi.go/en.go and registering its table here.
 var catalogs = map[string]map[string]string{
-	"vi": viMessages,
-	"en": enMessages,
-	"zh": zhMessages,
-	"ja": jaMessages,
-	"ko": koMessages,
-	"de": deMessages,
-	"fr": frMessages,
-	"es": esMessages,
+	"vi":  viMessages,
+	"en":  enMessages,
+	"zh":  zhMessages,
+	"ja":  jaMessages,
+	"ko":  koMessages,
+	"de":  deMessages,
+	"fr":  frMessages,
+	"es":  esMessages,
+	"pt":  ptMessages,
+	"id":  idMessages,
+	"ru":  ruMessages,
+	"tr":  trMessages,
+	"th":  thMessages,
+	"fil": filMessages,
 }
 
 // Lang is one offered locale, for the language switcher.
@@ -45,6 +51,12 @@ var Langs = []Lang{
 	{"de", "Deutsch"},
 	{"fr", "Français"},
 	{"es", "Español"},
+	{"pt", "Português (Brasil)"},
+	{"id", "Bahasa Indonesia"},
+	{"ru", "Русский"},
+	{"tr", "Türkçe"},
+	{"th", "ไทย"},
+	{"fil", "Filipino"},
 }
 
 // Supported reports whether code is a locale the app ships.

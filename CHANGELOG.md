@@ -11,6 +11,10 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sau mục này là lịch sử của LilMail gốc.
 
+### [Unreleased]
+
+- Add Brazilian Portuguese, Indonesian, Russian, Turkish, Thai and Filipino to the Webmail language selector.
+
 ### [1.0.5] - 2026-12-07
 
 - Add Japanese, Korean, German, French and Spanish Webmail interface translations.
