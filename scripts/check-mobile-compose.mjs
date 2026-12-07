@@ -7,7 +7,7 @@ for (const name of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     const browser = await engines[name].launch(name === 'chromium' && process.env.CHROMIUM_PATH
         ? { executablePath: process.env.CHROMIUM_PATH } : {});
     try {
-        for (const [width, height, lang] of [[320, 568, 'vi'], [360, 640, 'en'], [390, 720, 'zh'], [360, 640, 'ja'], [390, 720, 'ko']]) {
+        for (const [width, height, lang] of [[320, 568, 'vi'], [360, 640, 'en'], [390, 720, 'zh'], [360, 640, 'ja'], [390, 720, 'ko'], [320, 568, 'de'], [360, 640, 'fr'], [390, 720, 'es']]) {
             const page = await browser.newPage({ viewport: { width, height }, isMobile: true,
                 hasTouch: true, reducedMotion: 'reduce' });
             try {

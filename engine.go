@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"lilmail/config"
@@ -36,6 +37,7 @@ func newEngine(cfg *config.Config) *html.Engine {
 	// T is the i18n lookup used from every template as {{T $.Lang "key"}}.
 	// $.Lang is put on each render by the language middleware.
 	engine.AddFunc("T", i18n.T)
+	engine.AddFunc("jsString", jsString)
 
 	// folderLabel localizes well-known IMAP folder names: {{folderLabel $.Lang .Name}}.
 	engine.AddFunc("folderLabel", i18n.FolderLabel)
@@ -105,4 +107,10 @@ func newEngine(cfg *config.Config) *html.Engine {
 
 	engine.Reload(false) // embedded — no disk reload needed
 	return engine
+}
+
+// jsString encodes a JavaScript string literal for use in HTML attributes.
+func jsString(value string) string {
+	encoded, _ := json.Marshal(value)
+	return string(encoded)
 }
