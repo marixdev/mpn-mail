@@ -15,7 +15,7 @@
 document.querySelectorAll('[data-mail-language]').forEach(function (select) {
     if (!(select instanceof HTMLSelectElement)) return;
     select.addEventListener('change', function () {
-        if (!['vi', 'en', 'zh', 'ja', 'ko', 'de', 'fr', 'es'].includes(select.value)) return;
+        if (!['vi', 'en', 'zh', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'id', 'ru', 'tr', 'th', 'fil'].includes(select.value)) return;
         const path = (select.dataset.mailBase || '') + '/';
         const secure = location.protocol === 'https:' ? '; Secure' : '';
         document.cookie = 'mpn_webmail_language=' + select.value + '; Path=' + path + '; Max-Age=31536000; SameSite=Lax' + secure;
