@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{.Title}}</title>
     <meta name="description" content="{{T .Lang "app.description"}}">
-    <meta name="theme-color" content="#fcfefd" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1712" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f3f4f8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1118" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
     <!-- The path the program is mounted on (empty when it has its own address); the scripts read it. -->
     <meta name="mail-base" content="{{$.Base}}">
@@ -18,7 +18,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{$.Base}}/assets/icon-180.png">
     <link rel="manifest" href="{{$.Base}}/assets/site.webmanifest">
 
+    <link rel="preload" href="{{$.Base}}/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{$.Base}}/assets/css/mail.css">
+    <link rel="stylesheet" href="{{$.Base}}/assets/css/redesign.css">
     <!-- HTMX -->
     <script src="{{$.Base}}/assets/vendor/htmx.min.js"></script>
     <!-- Alpine.js -->
@@ -43,6 +45,7 @@
     <!-- Logo -->
     <a href="{{$.Base}}/inbox" class="topbar__logo" aria-label="{{T .Lang "nav.inbox.aria"}}">
         <img src="{{$.Base}}/assets/lilmail-favicon.svg" alt="" class="topbar__logo-img" aria-hidden="true">
+        <span class="topbar__logo-word">MPN <span>Mail</span></span>
     </a>
 
     <!-- Search -->
@@ -63,12 +66,21 @@
 
     <!-- Account -->
     <div class="topbar__account">
-        <span class="topbar__username">{{.Username}}</span>
         {{template "language-switch" .}}
+        <span class="topbar__user">
+            <span class="topbar__avatar" aria-hidden="true">{{initial .Username .Username}}</span>
+            <span class="topbar__username">{{.Username}}</span>
+        </span>
         <button type="button" class="topbar__logout"
                 hx-post="{{$.Base}}/logout"
                 hx-swap="none"
-                title="{{T .Lang "signout"}}">{{T .Lang "signout"}}</button>
+                aria-label="{{T .Lang "signout"}}"
+                title="{{T .Lang "signout"}}">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+            </svg>
+            {{T .Lang "signout"}}
+        </button>
     </div>
 </header>
 {{end}}
@@ -93,7 +105,7 @@
      }"
      @show-toast.window="addToast($event.detail)"
 >
-    {{if .Error}}
+    {{if and .Error .Username}}
     <div class="global-banner">
         <div class="alert alert--error">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

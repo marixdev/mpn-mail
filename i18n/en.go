@@ -13,6 +13,12 @@ var enMessages = map[string]string{
 	"lang.switch":        "Language",
 
 	// Login
+	"login.title":             "Welcome back",
+	"login.subtitle":          "Sign in with your mailbox account to continue.",
+	"login.aside.title":       "Your inbox, calm and fast.",
+	"login.aside.text":        "A focused webmail client for your IMAP/SMTP mailbox — threads, rich compose and calendar in one clean workspace.",
+	"login.aside.secure":      "Encrypted session",
+	"login.aside.fast":        "Lightweight & fast",
 	"login.email":             "Email address",
 	"login.password":          "Password",
 	"login.remember":          "Remember me for 30 days",

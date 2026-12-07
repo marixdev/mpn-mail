@@ -13,6 +13,12 @@ var viMessages = map[string]string{
 	"lang.switch":        "Ngôn ngữ",
 
 	// Login
+	"login.title":             "Chào mừng trở lại",
+	"login.subtitle":          "Đăng nhập bằng tài khoản hộp thư để tiếp tục.",
+	"login.aside.title":       "Hộp thư gọn gàng, nhanh chóng.",
+	"login.aside.text":        "Trình đọc thư tập trung cho hộp thư IMAP/SMTP — hội thoại, soạn thư định dạng và lịch trong một không gian làm việc gọn gàng.",
+	"login.aside.secure":      "Phiên được mã hoá",
+	"login.aside.fast":        "Nhẹ và nhanh",
 	"login.email":             "Địa chỉ email",
 	"login.password":          "Mật khẩu",
 	"login.remember":          "Ghi nhớ tôi trong 30 ngày",
