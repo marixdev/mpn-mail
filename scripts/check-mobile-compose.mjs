@@ -11,6 +11,12 @@ for (const name of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
             const page = await browser.newPage({ viewport: { width, height }, isMobile: true,
                 hasTouch: true, reducedMotion: 'reduce' });
             try {
+                await page.goto(origin + '/login');
+                await page.locator('.login-main input[name=email]').waitFor();
+                await page.locator('.login-main input[name=password]').waitFor();
+                assert.equal(await page.locator('.login-card [data-mail-language]').count(), 1);
+                assert.ok(await page.locator('link[href$="/assets/css/redesign.css"]').count());
+
                 await page.goto(origin + '/demo-login');
                 const picker = page.locator('[data-mail-language]');
                 await picker.selectOption(lang);

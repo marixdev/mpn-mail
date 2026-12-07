@@ -14,6 +14,8 @@ Các bản của mpn-mail đánh số riêng, bắt đầu từ 1.0.0. Phần sa
 
 ### [1.0.4] - 2026-12-07
 
+- Refresh the Webmail interface with a new sign-in layout, typography, inbox chrome and compose styling.
+
 - Fix the mobile compose overlay blocking taps and make compose actions consistent and reachable on narrow screens.
 - Refresh the language switcher on sign-in and inbox.
 - Fix draft saving from the composer and keep the attachment list in sync with the file picker.

@@ -27,6 +27,7 @@ import (
 var assetsAllowedUnreferenced = map[string]string{
 	"assets/vendor/htmx.min.js.LICENSE":   "the vendored bundle's upstream licence — redistribution requires it to travel with the copy (see README → Third-party notices)",
 	"assets/vendor/alpine.min.js.LICENSE": "the vendored bundle's upstream licence — redistribution requires it to travel with the copy (see README → Third-party notices)",
+	"assets/fonts/LICENSES.md":            "SIL Open Font License for the self-hosted Hanken Grotesk font — redistribution requires it to travel with the font file",
 }
 
 // assetSearchRoots are the places a reference to an asset can legitimately live:

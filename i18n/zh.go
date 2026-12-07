@@ -13,6 +13,12 @@ var zhMessages = map[string]string{
 	"lang.switch":        "语言",
 
 	// Login
+	"login.title":             "欢迎回来",
+	"login.subtitle":          "使用邮箱账户登录以继续。",
+	"login.aside.title":       "安静、迅速的收件箱。",
+	"login.aside.text":        "专注的 IMAP/SMTP 网页邮件客户端——会话、富文本撰写与日历，尽在一个简洁的工作区。",
+	"login.aside.secure":      "加密会话",
+	"login.aside.fast":        "轻量快速",
 	"login.email":             "邮箱地址",
 	"login.password":          "密码",
 	"login.remember":          "30 天内保持登录",
