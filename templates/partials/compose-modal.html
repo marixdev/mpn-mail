@@ -52,7 +52,7 @@
              .then(r => r.json())
              .then(r => {
                  this.saving = false;
-                 if (!r.success) $dispatch('show-toast', { type:'error', title:'{{T .Lang "compose.toast.drafterr"}}', message: r.error || '{{T .Lang "compose.toast.draftfail"}}' });
+                 if (!r.success) $dispatch('show-toast', { type:'error', title:{{T .Lang "compose.toast.drafterr" | jsString}}, message: r.error || {{T .Lang "compose.toast.draftfail" | jsString}} });
              })
              .catch(() => { this.saving = false; });
          },
@@ -85,10 +85,10 @@
 
         <!-- Header -->
         <div class="compose-header" @click.self="minimized = !minimized">
-            <span class="compose-header__title" x-text="draftUID ? '{{T .Lang "compose.draft"}}' : '{{T .Lang "compose.new"}}'">{{T .Lang "compose.new"}}</span>
+            <span class="compose-header__title" x-text="draftUID ? {{T .Lang "compose.draft" | jsString}} : {{T .Lang "compose.new" | jsString}}">{{T .Lang "compose.new"}}</span>
             <div class="compose-header__actions">
                 <button class="compose-header__btn" @click.stop="minimized = !minimized"
-                        :title="minimized ? '{{T .Lang "compose.restore"}}' : '{{T .Lang "compose.minimize"}}'">
+                        :title="minimized ? {{T .Lang "compose.restore" | jsString}} : {{T .Lang "compose.minimize" | jsString}}">
                     <svg x-show="!minimized" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
                     </svg>
@@ -129,11 +129,11 @@
                       let result;
                       try { result = JSON.parse($event.detail.xhr.responseText); } catch {}
                       if ($event.detail.successful && result?.success) {
-                          $dispatch('show-toast', { type: 'success', title: '{{T .Lang "compose.toast.sent"}}', message: '{{T .Lang "compose.toast.sentok"}}' });
+                          $dispatch('show-toast', { type: 'success', title: {{T .Lang "compose.toast.sent" | jsString}}, message: {{T .Lang "compose.toast.sentok" | jsString}} });
                           resetForm();
                           showComposeModal = false;
                       } else {
-                          $dispatch('show-toast', { type: 'error', title: '{{T .Lang "compose.toast.error"}}', message: result?.error || result?.message || '{{T .Lang "compose.toast.sendfail"}}' });
+                          $dispatch('show-toast', { type: 'error', title: {{T .Lang "compose.toast.error" | jsString}}, message: result?.error || result?.message || {{T .Lang "compose.toast.sendfail" | jsString}} });
                       }
                   "
             >
@@ -271,7 +271,7 @@
                             <circle style="opacity:.25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                             <path style="opacity:.75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
                         </svg>
-                        <span x-text="loading ? '{{T .Lang "compose.sending"}}' : '{{T .Lang "compose.send"}}'">{{T .Lang "compose.send"}}</span>
+                        <span x-text="loading ? {{T .Lang "compose.sending" | jsString}} : {{T .Lang "compose.send" | jsString}}">{{T .Lang "compose.send"}}</span>
                     </button>
 
                     <!-- Save draft -->
@@ -286,7 +286,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
                         </svg>
-                        <span x-text="saving ? '{{T .Lang "compose.saving"}}' : '{{T .Lang "compose.draft"}}'">{{T .Lang "compose.draft"}}</span>
+                        <span x-text="saving ? {{T .Lang "compose.saving" | jsString}} : {{T .Lang "compose.draft" | jsString}}">{{T .Lang "compose.draft"}}</span>
                     </button>
 
                     <!-- Toggle rich / plain text -->
@@ -310,7 +310,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h8m-8 6h16"/>
                         </svg>
-                        <span x-text="richMode ? '{{T .Lang "compose.plain"}}' : '{{T .Lang "compose.rich"}}'">{{T .Lang "compose.rich"}}</span>
+                        <span x-text="richMode ? {{T .Lang "compose.plain" | jsString}} : {{T .Lang "compose.rich" | jsString}}">{{T .Lang "compose.rich"}}</span>
                     </button>
 
                     <!-- Attach file -->

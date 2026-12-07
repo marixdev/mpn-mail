@@ -167,7 +167,7 @@
 
             <!-- Archive (laid out — IMAP move not yet supported by backend) -->
             <button class="rt-btn" data-action="archive" title="{{T .Lang "ev.archive.title"}}"
-                    @click="$dispatch('show-toast', { type:'info', title:'{{T .Lang "ev.archive"}}', message:'{{T .Lang "ev.movesoon"}}' })">
+                    @click="$dispatch('show-toast', { type:'info', title:{{T .Lang "ev.archive" | jsString}}, message:{{T .Lang "ev.movesoon" | jsString}} })">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
                 </svg>
@@ -198,7 +198,7 @@
 
             <!-- Junk (laid out — IMAP move not yet supported by backend) -->
             <button class="rt-btn" data-action="junk" title="{{T .Lang "ev.junk.title"}}"
-                    @click="$dispatch('show-toast', { type:'info', title:'{{T .Lang "ev.junk"}}', message:'{{T .Lang "ev.movesoon"}}' })">
+                    @click="$dispatch('show-toast', { type:'info', title:{{T .Lang "ev.junk" | jsString}}, message:{{T .Lang "ev.movesoon" | jsString}} })">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                 </svg>
@@ -246,7 +246,7 @@
                             hx-post="{{$.Base}}/calendar/rsvp"
                             hx-vals='{"status":"accepted","uid":"{{$.Email.ID}}","organizer":"{{$.Email.From}}"}'
                             hx-swap="none"
-                            hx-on::after-request="if(event.detail.successful){rsvpDone=true;rsvpMsg='{{T $.Lang "ev.rsvp.accepted"}}'}else{rsvpMsg='{{T $.Lang "ev.rsvp.error"}}';rsvpDone=true}">
+                            hx-on::after-request="if(event.detail.successful){rsvpDone=true;rsvpMsg={{T $.Lang "ev.rsvp.accepted" | jsString}}}else{rsvpMsg={{T $.Lang "ev.rsvp.error" | jsString}};rsvpDone=true}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                         </svg>
@@ -256,7 +256,7 @@
                             hx-post="{{$.Base}}/calendar/rsvp"
                             hx-vals='{"status":"tentative","uid":"{{$.Email.ID}}","organizer":"{{$.Email.From}}"}'
                             hx-swap="none"
-                            hx-on::after-request="if(event.detail.successful){rsvpDone=true;rsvpMsg='{{T $.Lang "ev.rsvp.tentative"}}'}else{rsvpMsg='{{T $.Lang "ev.rsvp.error"}}';rsvpDone=true}">
+                            hx-on::after-request="if(event.detail.successful){rsvpDone=true;rsvpMsg={{T $.Lang "ev.rsvp.tentative" | jsString}}}else{rsvpMsg={{T $.Lang "ev.rsvp.error" | jsString}};rsvpDone=true}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -267,7 +267,7 @@
                             hx-post="{{$.Base}}/calendar/rsvp"
                             hx-vals='{"status":"declined","uid":"{{$.Email.ID}}","organizer":"{{$.Email.From}}"}'
                             hx-swap="none"
-                            hx-on::after-request="if(event.detail.successful){rsvpDone=true;rsvpMsg='{{T $.Lang "ev.rsvp.declined"}}'}else{rsvpMsg='{{T $.Lang "ev.rsvp.error"}}';rsvpDone=true}">
+                            hx-on::after-request="if(event.detail.successful){rsvpDone=true;rsvpMsg={{T $.Lang "ev.rsvp.declined" | jsString}}}else{rsvpMsg={{T $.Lang "ev.rsvp.error" | jsString}};rsvpDone=true}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
