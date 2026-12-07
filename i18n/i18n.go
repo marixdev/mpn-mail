@@ -22,6 +22,8 @@ var catalogs = map[string]map[string]string{
 	"vi": viMessages,
 	"en": enMessages,
 	"zh": zhMessages,
+	"ja": jaMessages,
+	"ko": koMessages,
 }
 
 // Lang is one offered locale, for the language switcher.
@@ -35,6 +37,8 @@ var Langs = []Lang{
 	{"vi", "Tiếng Việt"},
 	{"en", "English"},
 	{"zh", "简体中文"},
+	{"ja", "日本語"},
+	{"ko", "한국어"},
 }
 
 // Supported reports whether code is a locale the app ships.
@@ -63,7 +67,13 @@ func T(lang any, key string, args ...any) string {
 	code, _ := lang.(string)
 	s, ok := catalogs[code][key]
 	if !ok {
-		if s, ok = catalogs[Default][key]; !ok {
+		if code == "ja" || code == "ko" {
+			s, ok = enMessages[key]
+		}
+		if !ok {
+			s, ok = catalogs[Default][key]
+		}
+		if !ok {
 			s = key
 		}
 	}
