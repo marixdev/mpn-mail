@@ -210,4 +210,14 @@ var frMessages = map[string]string{
 	"cal.description": "Description",
 	"cal.cancel":      "Annuler",
 	"cal.create":      "Créer",
+
+	// Android app
+	"android.title":    "MPN Mail pour Android",
+	"android.login":    "Lisez et envoyez vos e-mails depuis votre téléphone.",
+	"android.download": "Télécharger l’APK",
+	"android.sidebar":  "Utilisez cette boîte sur votre téléphone.",
+	"android.guide":    "Comment se connecter",
+	"android.step1":    "Installez l’APK sur le téléphone (autorisez les installations depuis cette source si Android le demande).",
+	"android.step2":    "Ouvrez MPN Mail et saisissez le nom du serveur :",
+	"android.step3":    "Choisissez le domaine, puis connectez-vous avec l’adresse e-mail complète et le mot de passe de la boîte.",
 }

@@ -183,4 +183,14 @@ var koMessages = map[string]string{
 	"cal.description":         "설명",
 	"cal.cancel":              "취소",
 	"cal.create":              "만들기",
+
+	// Android app
+	"android.title":    "Android용 MPN Mail",
+	"android.login":    "휴대폰에서 바로 메일을 읽고 보내세요.",
+	"android.download": "APK 다운로드",
+	"android.sidebar":  "휴대폰에서 이 메일함을 사용하세요.",
+	"android.guide":    "연결 방법",
+	"android.step1":    "휴대폰에 APK를 설치합니다(Android가 묻는 경우 이 출처의 설치를 허용).",
+	"android.step2":    "MPN Mail을 열고 서버 이름을 입력합니다:",
+	"android.step3":    "도메인을 선택한 다음 전체 이메일 주소와 메일함 비밀번호로 로그인합니다.",
 }

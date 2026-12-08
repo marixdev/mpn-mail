@@ -183,4 +183,14 @@ var jaMessages = map[string]string{
 	"cal.description":         "説明",
 	"cal.cancel":              "キャンセル",
 	"cal.create":              "作成",
+
+	// Android app
+	"android.title":    "MPN Mail for Android",
+	"android.login":    "スマートフォンでそのままメールを送受信できます。",
+	"android.download": "APK をダウンロード",
+	"android.sidebar":  "このメールボックスをスマートフォンで使えます。",
+	"android.guide":    "接続方法",
+	"android.step1":    "スマートフォンに APK をインストールします（Android に確認されたら、この提供元からのインストールを許可します）。",
+	"android.step2":    "MPN Mail を開き、サーバー名を入力します:",
+	"android.step3":    "ドメインを選び、完全なメールアドレスとメールボックスのパスワードでサインインします。",
 }

@@ -210,4 +210,14 @@ var viMessages = map[string]string{
 	"cal.description": "Mô tả",
 	"cal.cancel":      "Hủy",
 	"cal.create":      "Tạo",
+
+	// Android app
+	"android.title":    "MPN Mail cho Android",
+	"android.login":    "Đọc và gửi thư ngay trên điện thoại.",
+	"android.download": "Tải APK",
+	"android.sidebar":  "Dùng hộp thư này trên điện thoại.",
+	"android.guide":    "Cách kết nối",
+	"android.step1":    "Cài tệp APK lên điện thoại (cho phép cài từ nguồn này khi Android hỏi).",
+	"android.step2":    "Mở MPN Mail và nhập tên máy chủ:",
+	"android.step3":    "Chọn tên miền, rồi đăng nhập bằng địa chỉ email đầy đủ và mật khẩu hộp thư.",
 }

@@ -84,6 +84,16 @@
             <a href="{{$.Base}}/auth/oauth/login" class="btn-secondary">{{T .Lang "login.oauth"}}</a>
             {{end}}
 
+            <a class="app-card app-card--login" href="https://github.com/marixdev/mpn-mail-android/releases/latest"
+               target="_blank" rel="noopener">
+                {{template "android-icon"}}
+                <span class="app-card__text">
+                    <strong>{{T .Lang "android.title"}}</strong>
+                    <small>{{T .Lang "android.login"}}</small>
+                </span>
+                <span class="app-card__cta">{{T .Lang "android.download"}}</span>
+            </a>
+
             <div class="login-footer">
                 <small>© Mini Panel</small>
                 {{template "language-switch" .}}

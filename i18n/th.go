@@ -210,4 +210,14 @@ var thMessages = map[string]string{
 	"cal.description": "คำอธิบาย",
 	"cal.cancel":      "ยกเลิก",
 	"cal.create":      "สร้าง",
+
+	// Android app
+	"android.title":    "MPN Mail สำหรับ Android",
+	"android.login":    "อ่านและส่งอีเมลได้จากโทรศัพท์โดยตรง",
+	"android.download": "ดาวน์โหลด APK",
+	"android.sidebar":  "ใช้กล่องจดหมายนี้บนโทรศัพท์",
+	"android.guide":    "วิธีเชื่อมต่อ",
+	"android.step1":    "ติดตั้ง APK บนโทรศัพท์ (อนุญาตการติดตั้งจากแหล่งนี้เมื่อ Android ถาม)",
+	"android.step2":    "เปิด MPN Mail แล้วป้อนชื่อเซิร์ฟเวอร์:",
+	"android.step3":    "เลือกโดเมน แล้วลงชื่อเข้าใช้ด้วยที่อยู่อีเมลเต็มและรหัสผ่านกล่องจดหมาย",
 }

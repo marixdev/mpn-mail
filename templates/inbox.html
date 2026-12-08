@@ -92,6 +92,27 @@
             </div>
 
         </nav>
+
+        <section class="app-card app-card--sidebar" x-data="{ guide: false }" aria-labelledby="android-app-title">
+            <div class="app-card__head">
+                {{template "android-icon"}}
+                <span class="app-card__text">
+                    <strong id="android-app-title">{{T .Lang "android.title"}}</strong>
+                    <small>{{T .Lang "android.sidebar"}}</small>
+                </span>
+            </div>
+            <div class="app-card__actions">
+                <a class="app-card__btn app-card__btn--primary" href="https://github.com/marixdev/mpn-mail-android/releases/latest"
+                   target="_blank" rel="noopener">{{T .Lang "android.download"}}</a>
+                <button type="button" class="app-card__btn" @click="guide = !guide"
+                        :aria-expanded="guide" aria-controls="android-app-guide">{{T .Lang "android.guide"}}</button>
+            </div>
+            <ol id="android-app-guide" class="app-card__steps" x-show="guide" x-cloak>
+                <li>{{T .Lang "android.step1"}}</li>
+                <li>{{T .Lang "android.step2"}} <code x-text="location.hostname"></code></li>
+                <li>{{T .Lang "android.step3"}}</li>
+            </ol>
+        </section>
     </aside>
 
     <!-- ===== MAIN CONTENT AREA ===== -->

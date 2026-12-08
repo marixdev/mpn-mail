@@ -210,4 +210,14 @@ var ruMessages = map[string]string{
 	"cal.description": "Описание",
 	"cal.cancel":      "Отмена",
 	"cal.create":      "Создать",
+
+	// Android app
+	"android.title":    "MPN Mail для Android",
+	"android.login":    "Читайте и отправляйте почту прямо с телефона.",
+	"android.download": "Скачать APK",
+	"android.sidebar":  "Пользуйтесь этим ящиком на телефоне.",
+	"android.guide":    "Как подключиться",
+	"android.step1":    "Установите APK на телефон (разрешите установку из этого источника, когда Android спросит).",
+	"android.step2":    "Откройте MPN Mail и введите имя сервера:",
+	"android.step3":    "Выберите домен и войдите с полным адресом почты и паролем ящика.",
 }

@@ -210,4 +210,14 @@ var esMessages = map[string]string{
 	"cal.description": "Descripción",
 	"cal.cancel":      "Cancelar",
 	"cal.create":      "Crear",
+
+	// Android app
+	"android.title":    "MPN Mail para Android",
+	"android.login":    "Lea y envíe correo desde su teléfono.",
+	"android.download": "Descargar APK",
+	"android.sidebar":  "Use este buzón en su teléfono.",
+	"android.guide":    "Cómo conectarse",
+	"android.step1":    "Instale el APK en el teléfono (permita instalar desde este origen cuando Android lo pida).",
+	"android.step2":    "Abra MPN Mail e introduzca el nombre del servidor:",
+	"android.step3":    "Elija el dominio e inicie sesión con la dirección de correo completa y la contraseña del buzón.",
 }

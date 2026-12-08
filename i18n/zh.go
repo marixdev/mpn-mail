@@ -208,4 +208,14 @@ var zhMessages = map[string]string{
 	"cal.description": "描述",
 	"cal.cancel":      "取消",
 	"cal.create":      "创建",
+
+	// Android app
+	"android.title":    "MPN Mail Android 版",
+	"android.login":    "直接在手机上收发邮件。",
+	"android.download": "下载 APK",
+	"android.sidebar":  "在手机上使用此邮箱。",
+	"android.guide":    "连接方法",
+	"android.step1":    "在手机上安装 APK（Android 询问时，允许从此来源安装）。",
+	"android.step2":    "打开 MPN Mail 并输入服务器名称：",
+	"android.step3":    "选择域名，然后使用完整邮箱地址和邮箱密码登录。",
 }

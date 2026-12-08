@@ -210,4 +210,14 @@ var trMessages = map[string]string{
 	"cal.description": "Açıklama",
 	"cal.cancel":      "İptal",
 	"cal.create":      "Oluştur",
+
+	// Android app
+	"android.title":    "Android için MPN Mail",
+	"android.login":    "E-postalarınızı doğrudan telefonunuzdan okuyun ve gönderin.",
+	"android.download": "APK'yı indir",
+	"android.sidebar":  "Bu posta kutusunu telefonunuzda kullanın.",
+	"android.guide":    "Nasıl bağlanılır",
+	"android.step1":    "APK'yı telefona yükleyin (Android sorduğunda bu kaynaktan yüklemeye izin verin).",
+	"android.step2":    "MPN Mail'i açın ve sunucu adını girin:",
+	"android.step3":    "Alan adını seçin, ardından tam e-posta adresi ve posta kutusu parolasıyla oturum açın.",
 }

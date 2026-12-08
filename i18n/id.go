@@ -210,4 +210,14 @@ var idMessages = map[string]string{
 	"cal.description": "Deskripsi",
 	"cal.cancel":      "Batal",
 	"cal.create":      "Buat",
+
+	// Android app
+	"android.title":    "MPN Mail untuk Android",
+	"android.login":    "Baca dan kirim email langsung dari ponsel.",
+	"android.download": "Unduh APK",
+	"android.sidebar":  "Gunakan kotak surat ini di ponsel.",
+	"android.guide":    "Cara menghubungkan",
+	"android.step1":    "Pasang APK di ponsel (izinkan pemasangan dari sumber ini saat Android meminta).",
+	"android.step2":    "Buka MPN Mail dan masukkan nama server:",
+	"android.step3":    "Pilih domain, lalu masuk dengan alamat email lengkap dan kata sandi kotak surat.",
 }

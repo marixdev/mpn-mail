@@ -210,4 +210,14 @@ var ptMessages = map[string]string{
 	"cal.description": "Descrição",
 	"cal.cancel":      "Cancelar",
 	"cal.create":      "Criar",
+
+	// Android app
+	"android.title":    "MPN Mail para Android",
+	"android.login":    "Leia e envie e-mails direto do celular.",
+	"android.download": "Baixar APK",
+	"android.sidebar":  "Use esta caixa de correio no celular.",
+	"android.guide":    "Como conectar",
+	"android.step1":    "Instale o APK no celular (permita instalações desta fonte quando o Android pedir).",
+	"android.step2":    "Abra o MPN Mail e digite o nome do servidor:",
+	"android.step3":    "Escolha o domínio e entre com o endereço de e-mail completo e a senha da caixa postal.",
 }

@@ -210,4 +210,14 @@ var filMessages = map[string]string{
 	"cal.description": "Paglalarawan",
 	"cal.cancel":      "Kanselahin",
 	"cal.create":      "Gumawa",
+
+	// Android app
+	"android.title":    "MPN Mail para sa Android",
+	"android.login":    "Magbasa at magpadala ng email mula mismo sa iyong telepono.",
+	"android.download": "I-download ang APK",
+	"android.sidebar":  "Gamitin ang mailbox na ito sa iyong telepono.",
+	"android.guide":    "Paano kumonekta",
+	"android.step1":    "I-install ang APK sa telepono (payagan ang pag-install mula sa source na ito kapag nagtanong ang Android).",
+	"android.step2":    "Buksan ang MPN Mail at ilagay ang pangalan ng server:",
+	"android.step3":    "Piliin ang domain, saka mag-sign in gamit ang buong email address at password ng mailbox.",
 }

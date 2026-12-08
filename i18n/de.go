@@ -210,4 +210,14 @@ var deMessages = map[string]string{
 	"cal.description": "Beschreibung",
 	"cal.cancel":      "Abbrechen",
 	"cal.create":      "Erstellen",
+
+	// Android app
+	"android.title":    "MPN Mail für Android",
+	"android.login":    "E-Mails direkt auf dem Smartphone lesen und senden.",
+	"android.download": "APK herunterladen",
+	"android.sidebar":  "Dieses Postfach auf dem Smartphone nutzen.",
+	"android.guide":    "So verbinden Sie sich",
+	"android.step1":    "Installieren Sie die APK auf dem Telefon (erlauben Sie Installationen aus dieser Quelle, wenn Android fragt).",
+	"android.step2":    "Öffnen Sie MPN Mail und geben Sie den Servernamen ein:",
+	"android.step3":    "Wählen Sie die Domain und melden Sie sich mit der vollständigen E-Mail-Adresse und dem Postfachpasswort an.",
 }

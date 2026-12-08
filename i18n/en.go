@@ -210,4 +210,14 @@ var enMessages = map[string]string{
 	"cal.description": "Description",
 	"cal.cancel":      "Cancel",
 	"cal.create":      "Create",
+
+	// Android app
+	"android.title":    "MPN Mail for Android",
+	"android.login":    "Read and send mail right from your phone.",
+	"android.download": "Download APK",
+	"android.sidebar":  "Use this mailbox on your phone.",
+	"android.guide":    "How to connect",
+	"android.step1":    "Install the APK on the phone (allow installs from this source when Android asks).",
+	"android.step2":    "Open MPN Mail and enter the server name:",
+	"android.step3":    "Choose the domain, then sign in with the full email address and mailbox password.",
 }
